@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}{{ stream.title }} · ASMR Live{% endblock %}
+
+{% block content %}
+<section class="watch-layout">
+  <article class="watch-main">
+    <div class="player-frame">
+      <iframe
+        src="https://www.youtube.com/embed/{{ stream.youtube_id }}?autoplay=1&rel=0&modestbranding=1"
+        title="{{ stream.title }}"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+
+    <header class="watch-header">
+      <div class="watch-meta">
+        {% if stream.is_live %}
+        <span class="live-badge live-badge--lg" aria-label="LIVE">
+          <span class="live-dot"></span>
+          LIVE
+        </span>
+        {% endif %}
+        <span class="watch-category">{{ stream.category }}</span>
+        <span class="watch-viewers" title="Penonton saat ini">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          {{ "{:,}".format(stream.viewers) }} menonton
+        </span>
+      </div>
+      <h1 class="watch-title">{{ stream.title }}</h1>
+      <p class="watch-channel">oleh <span>{{ stream.channel }}</span></p>
+    </header>
+
+    <p class="watch-description">{{ stream.description }}</p>
+
+    {% if stream.tags %}
+    <ul class="tag-list">
+      {% for tag in stream.tags %}
+      <li class="tag">#{{ tag }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+
+  <aside class="watch-sidebar">
+    <h2 class="sidebar-title">
+      <span class="section-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.93 19.07A10 10 0 0 1 4.93 4.93" />
+          <path d="M7.76 16.24a6 6 0 0 1 0-8.48" />
+          <path d="M16.24 7.76a6 6 0 0 1 0 8.48" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+        </svg>
+      </span>
+      Stream Lainnya
+    </h2>
+
+    <ul class="sidebar-list">
+      {% for other in others %}
+      <li>
+        <a class="sidebar-card" href="{{ url_for('watch', stream_id=other.id) }}">
+          <div class="sidebar-thumb">
+            <img src="{{ other.thumbnail }}" alt="{{ other.title }} thumbnail" loading="lazy" />
+            {% if other.is_live %}
+            <span class="live-badge live-badge--sm" aria-label="LIVE">
+              <span class="live-dot"></span>
+              LIVE
+            </span>
+            {% endif %}
+          </div>
+          <div class="sidebar-body">
+            <h3>{{ other.title }}</h3>
+            <p>{{ other.channel }}</p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+</section>
+{% endblock %}
